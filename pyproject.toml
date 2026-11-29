@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lwpx900"
+version = "0.2.0"
+description = "Python driver for the Epson LabelWorks LW-PX900 label printer over USB"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pyusb>=1.2",
+    "Pillow>=9.0",
+    "python-barcode>=0.15",
+    "segno>=1.5",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+lwpx900 = "lwpx900.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lwpx900*"]
