@@ -61,6 +61,8 @@ px900.print_pages(dev, [px900.image_to_columns(img, geom.hi)], geom=geom)
 | `captures/mac-label-editor-hello.pcapng` | The reference capture: Epson's Mac Label Editor printing "Hello" on 12 mm tape. Open it in Packetry or Wireshark; `tests/test_capture.py` rebuilds the job fixture from it |
 | `examples/` | Icon drawing, a density sweep, barcode samples, a status logger |
 
+**Where to start reading:** the docstring at the top of `lwpx900/px900.py`. It explains the terms (dot, column, band, page) and the USB session, and the module follows the same order: tape tables → status → job encoding → rendering → device I/O → high-level helpers. Then read `print_pages()`, the core entry point. `docs/PROTOCOL.md` has the byte-level details.
+
 Everything you print is an image. Text, icons and codes render to 1-bit images whose height is the tape's printable band. `image_to_columns` turns an image into raster rows, and `print_pages` sends one or more pages as a single job.
 
 ## Supported tapes
