@@ -8,3 +8,4 @@ dist/
 *.pcapng
 *.log
 job_*.bin
+!captures/*.pcapng
