@@ -128,7 +128,7 @@ px900.print_pages(dev, [px900.image_to_columns(img, geom.hi)], geom=geom)
 | `docs/PROTOCOL.md` | The USB protocol: session, frames, status bytes, tape codes |
 | `docs/CALIBRATION.md` | Measured tapes and how to add one |
 | `tools/extract_bulk.py` | Rebuilds bulk transfers from a Cynthion/Packetry USB capture |
-| `captures/mac-label-editor-hello.pcapng` | The reference capture: Epson's Mac Label Editor printing "Hello" on 12 mm tape. Open it in Packetry or Wireshark; `tests/test_capture.py` rebuilds the job fixture from it |
+| `captures/mac-label-editor-hello.pcapng` | The reference capture: Epson's Mac Label Editor printing "Hello" on 12 mm tape. Open it in Packetry or Wireshark; `tests/test_capture.py` rebuilds the job fixture from it. The printer's USB serial number has been replaced with zeros (packet CRC recomputed) |
 | `examples/` | Icon drawing, a density sweep, barcode samples, a status logger |
 
 **Where to start reading:** the docstring at the top of `lwpx900/px900.py`. It explains the terms (dot, column, band, page) and the USB session, and the module follows the same order: tape tables → status → job encoding → rendering → device I/O → high-level helpers. Then read `print_pages()`, the core entry point. `docs/PROTOCOL.md` has the byte-level details.
