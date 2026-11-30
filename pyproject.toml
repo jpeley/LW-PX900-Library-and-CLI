@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lwpx900"
-version = "0.2.0"
+version = "0.2.1"
 description = "Python driver for the Epson LabelWorks LW-PX900 label printer over USB"
 readme = "README.md"
 license = {text = "MIT"}

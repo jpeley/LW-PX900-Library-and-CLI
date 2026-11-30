@@ -74,7 +74,7 @@ pip install -e .            # Python ≥ 3.9; pulls pyusb, Pillow, python-barcod
 
 libusb must be installed (`brew install libusb` on macOS, `apt install libusb-1.0-0` on Linux).
 
-- **Linux (untested):** non-root users need permission for the device. Add a udev rule, then replug the printer:
+- **Linux** (tested on Ubuntu 26.04): non-root users need permission for the device. Add a udev rule, then replug the printer (or run `sudo udevadm trigger`). The kernel's `usblp` printer driver also claims the PX900; the driver detaches it automatically when it opens the printer, so nothing else is needed.
   ```bash
   echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="04b8", ATTR{idProduct}=="0705", MODE="0660", GROUP="plugdev"' \
     | sudo tee /etc/udev/rules.d/99-lw-px900.rules && sudo udevadm control --reload-rules

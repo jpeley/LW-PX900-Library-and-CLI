@@ -18,4 +18,4 @@ from .px900 import (  # noqa: F401
     image_to_columns, open_device, print_pages, print_text, read_status,
 )
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"

@@ -567,11 +567,32 @@ def open_device():
     if dev is None:
         # The PX900 powers off after inactivity and disappears from the bus.
         raise PX900Error("LW-PX900 not on the bus (asleep? press power)")
+    _detach_kernel_driver(dev)
     try:
         dev.set_configuration()
     except Exception:  # noqa: BLE001  (already configured by an earlier call)
         pass
     return dev
+
+
+def _detach_kernel_driver(dev) -> None:
+    """Take the printer back from the operating system's printer driver.
+
+    The PX900 is a USB printer-class device, so on Linux the kernel's `usblp`
+    driver claims it (as /dev/usb/lpN). Status reads still work, but claiming
+    the interface for printing fails with "Resource busy". Detaching needs no
+    root, only access to the device (see the udev rule in the README).
+    Elsewhere the call is unsupported or there is nothing to detach.
+    """
+    try:
+        active = dev.is_kernel_driver_active(0)
+    except Exception:                # noqa: BLE001  (NotImplementedError etc. on macOS / Windows)
+        return
+    if active:
+        try:
+            dev.detach_kernel_driver(0)
+        except Exception as e:       # noqa: BLE001
+            raise PX900Error(f"can't take the printer from the system's printer driver: {e}") from e
 
 
 def release(dev) -> None:
