@@ -2,6 +2,10 @@
 
 A Python driver and command-line tool for the **Epson LabelWorks LW-PX900** label printer over USB. It covers text, graphics, barcodes, QR codes, cut modes and heat-shrink tube. It doesn't need Epson's software.
 
+> **Status:** tested on **macOS** with one LW-PX900 (labels T10–T41, Nov 2026). Linux and Windows are untested. Three cartridges are calibrated so far (12 mm tape, 3 mm and 21 mm heat-shrink tube); others are refused until measured. Reports from other setups are welcome.
+>
+> **Use at your own risk.** This drives real hardware through a protocol worked out from USB traffic, not from vendor documentation. It may waste tape or leave the printer needing a power cycle. There's no warranty; see [LICENSE](LICENSE).
+
 > Not affiliated with or endorsed by Seiko Epson. "Epson" and "LabelWorks" are trademarks of Seiko Epson Corporation. This project contains no Epson code, firmware or documentation. The protocol was worked out from USB traffic for interoperability.
 
 ## The printer
@@ -68,7 +72,15 @@ SKUs encode the width: `212BWPX` is 12 mm, black on white. `221STBWPX` is 21 mm 
 pip install -e .            # Python ≥ 3.9; pulls pyusb, Pillow, python-barcode, segno
 ```
 
-libusb must be installed (`brew install libusb` on macOS, `apt install libusb-1.0-0` on Linux). Text uses a bold sans font. The driver finds Arial Bold or DejaVu Sans Bold, or you can set `LWPX900_FONT=/path/to/font.ttf`.
+libusb must be installed (`brew install libusb` on macOS, `apt install libusb-1.0-0` on Linux).
+
+- **Linux (untested):** non-root users need permission for the device. Add a udev rule, then replug the printer:
+  ```bash
+  echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="04b8", ATTR{idProduct}=="0705", MODE="0660", GROUP="plugdev"' \
+    | sudo tee /etc/udev/rules.d/99-lw-px900.rules && sudo udevadm control --reload-rules
+  ```
+- **Windows (untested):** libusb needs the WinUSB driver bound to the printer, for example with [Zadig](https://zadig.akeo.ie/). That replaces Epson's driver for that device.
+- **macOS:** quit Epson's Label Editor app first; it can hold the USB interface. Text uses a bold sans font. The driver finds Arial Bold or DejaVu Sans Bold, or you can set `LWPX900_FONT=/path/to/font.ttf`.
 
 ## Use
 
@@ -140,6 +152,10 @@ pip install pytest && pytest -q
 ```
 
 The tests don't need a printer.
+
+## License
+
+MIT; see [LICENSE](LICENSE). The licence covers this project's own code and docs only.
 
 ## Credits
 
