@@ -4,6 +4,63 @@ A Python driver and command-line tool for the **Epson LabelWorks LW-PX900** labe
 
 > Not affiliated with or endorsed by Seiko Epson. "Epson" and "LabelWorks" are trademarks of Seiko Epson Corporation. This project contains no Epson code, firmware or documentation. The protocol was worked out from USB traffic for interoperability.
 
+## The printer
+
+The **LW-PX900** is Epson's top industrial label printer in the LabelWorks PX range. It's aimed at electricians, network installers and facilities teams. It has a keyboard and display for standalone use, and a USB port for printing from a computer.
+
+| | |
+| --- | --- |
+| Print method | Thermal transfer: the cartridge holds the tape and an ink ribbon, so there's no separate ink |
+| Resolution | 360 dpi (14.17 dots per mm), up to 35 mm/s |
+| Tape widths | 4, 6, 9, 12, 18, 24 and 36 mm; heat-shrink tube up to 21 mm; labels up to 16 m long |
+| Cutter | Automatic full cut, plus **half cut**: the label layer is cut but the backing isn't, so it peels easily |
+| Connection | USB only (no Wi-Fi or Bluetooth). USB ID `04b8:0705` |
+| Power | AC adapter, Li-ion pack, or 6 × AA. It switches itself off after inactivity and then drops off USB |
+| Other | 100 saved labels in printer memory, magnetic mounting, front-loading cartridges |
+
+### What it can do, and what this driver does about it
+
+The printer's own menus offer many label types. Almost all of them are just **drawing**: the printer receives a bitmap either way. That means a host program can do all of them, and do more.
+
+| Printer feature | In this driver |
+| --- | --- |
+| Text in any size, several lines, alignment | `print` (`--height`, `--align`, one argument per line); any TrueType font from Python |
+| Fixed label length, copies, mirror | `--length`, `--copies`, `--mirror` |
+| Barcodes (EAN-8/13, UPC-A/E, Code 128, Code 39, ITF, Codabar) and QR codes | `barcode`, `qr`; all except UPC-E |
+| Symbols, frames, tables, backgrounds | Any 1-bit image via `image_to_columns()`; see `examples/` |
+| Auto cut, half cut, cut once per job, no cut | `--cut`, `--no-half-cut` (handled by the printer) |
+| Print density | `--density` (handled by the printer) |
+| Feed / feed and cut | `feed` (handled by the printer) |
+| Cable templates (wrap, flag, patch panel, Block-66, punch block, faceplate), serial numbers, enlarge print | Not built in yet. They're layouts, so they can be built from text and images |
+| Die-cut labels (pre-cut circles, ovals, rounded rectangles) | Not yet; needs a die-cut cartridge to calibrate |
+| Saved labels and custom symbols stored in the printer | Not implemented |
+
+### Cartridges
+
+The cartridge is the only consumable: a roll of pre-coloured tape plus its own ribbon. Epson sells over 250 PX cartridges. The main types:
+
+| Type | Use | Widths |
+| --- | --- | --- |
+| Standard polyester | General and industrial labels, many colour combinations | 4–36 mm |
+| Strong adhesive | Textured, painted or hard-to-stick surfaces | 6–36 mm |
+| Vinyl | Outdoor, UV and weather resistant | 6–36 mm |
+| Self-lamination overwrap | Printed band with a clear tail that wraps a cable | 24, 36 mm |
+| Heat-shrink tube | Wire marking; shrink it with a heat gun after printing | 3, 5, 6, 10, 11, 14, 21 mm tube |
+| Fluorescent | Safety and warning labels | Various |
+| Clear | Black or white print on transparent tape | Various |
+| Magnetic | No adhesive; sticks to metal | Various |
+| Nylon cloth | Extreme abrasion and chemical resistance | Various |
+| Removable adhesive | Temporary labels | Various |
+
+SKUs encode the width: `212BWPX` is 12 mm, black on white. `221STBWPX` is 21 mm heat-shrink tube. Not for the PX900: 50 mm tape and LW-Z bulk rolls.
+
+**What the printer reports:** it reads each cartridge's width and kind (byte 3 and byte 4 of the status), but not its colour. The driver prints only on cartridges it has a measured printable area for. Currently that's 12 mm tape, 3 mm tube and 21 mm tube. Adding another takes one ruler print (`docs/CALIBRATION.md`).
+
+**Tips from use:**
+- Cut heat-shrink tube with scissors (`--cut none` feeds extra tube for this).
+- Turn the ribbon spool taut with a pencil before inserting a cartridge.
+- Judge print quality on genuine Epson cartridges: a third-party cartridge tested here wrinkled its ribbon.
+
 ## Install
 
 ```bash
