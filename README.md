@@ -37,20 +37,21 @@ The printer's own menus offer many label types. Almost all of them are just **dr
 
 ### Cartridges
 
-The cartridge is the only consumable: a roll of pre-coloured tape plus its own ribbon. Epson sells over 250 PX cartridges. The main types:
+The cartridge is the only consumable: a roll of pre-coloured tape plus its own ribbon. Epson sells over 250 PX cartridges. The main types (widths from Epson's US store, 2026-11-29):
 
 | Type | Use | Widths |
 | --- | --- | --- |
 | Standard polyester | General and industrial labels, many colour combinations | 4–36 mm |
-| Strong adhesive | Textured, painted or hard-to-stick surfaces | 6–36 mm |
-| Vinyl | Outdoor, UV and weather resistant | 6–36 mm |
+| Strong adhesive | Textured, painted or hard-to-stick surfaces | 9–36 mm |
+| Vinyl | Outdoor, UV and weather resistant | 12–36 mm |
 | Self-lamination overwrap | Printed band with a clear tail that wraps a cable | 24, 36 mm |
 | Heat-shrink tube | Wire marking; shrink it with a heat gun after printing | 3, 5, 6, 10, 11, 14, 21 mm tube |
-| Fluorescent | Safety and warning labels | Various |
-| Clear | Black or white print on transparent tape | Various |
-| Magnetic | No adhesive; sticks to metal | Various |
-| Nylon cloth | Extreme abrasion and chemical resistance | Various |
-| Removable adhesive | Temporary labels | Various |
+| Fluorescent | Safety and warning labels | 12, 18 mm |
+| Clear | Black or white print on transparent tape | 6–36 mm |
+| Magnetic | No adhesive; sticks to metal | 12–36 mm |
+| Nylon cloth | Extreme abrasion and chemical resistance | 12–24 mm |
+| Removable adhesive | Temporary labels | 12 mm |
+| Designer / craft | Pastel, pearl, ribbon and craft-paper tapes | 9–36 mm |
 
 SKUs encode the width: `212BWPX` is 12 mm, black on white. `221STBWPX` is 21 mm heat-shrink tube. Not for the PX900: 50 mm tape and LW-Z bulk rolls.
 
